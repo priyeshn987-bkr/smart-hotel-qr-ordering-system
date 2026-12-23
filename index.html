@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SmartHotel QR – Contactless Hotel Dining & Room Service</title>
+    <link href="https://googleapis.com" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Header & Navigation -->
+    <header>
+        <div class="container nav-flex">
+            <div class="logo">SmartHotel <span>QR</span></div>
+            <nav aria-label="Main Navigation">
+                <ul>
+                    <li><a href="#overview">Overview</a></li>
+                    <li><a href="#modules">System Modules</a></li>
+                    <li><a href="#demo">Live Demo</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </nav>
+            <!-- Feature 1: Dark/Light Mode Toggle Button -->
+            <button id="themeToggle" class="theme-btn" aria-label="Toggle Dark and Light Mode">🌙 Dark Mode</button>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="overview">
+        <div class="container">
+            <h1>Contactless Hotel Dining & Room Service</h1>
+            <p>A modern web-based QR ordering solution allowing hotel guests to scan a table or room QR code, browse the digital menu, and send orders directly to the kitchen dashboard.</p>
+            <a href="#demo" class="btn">Try QR Order Demo</a>
+        </div>
+    </section>
+
+    <!-- Core System Modules -->
+    <section class="container" id="modules">
+        <h2 class="section-title">Core System Modules</h2>
+        <div class="project-grid">
+            <div class="card">
+                <img src="https://unsplash.com" alt="QR Code Table Scan">
+                <div class="card-content">
+                    <h3>1. Instant QR Table Scan</h3>
+                    <p>Each table and hotel room has a unique QR code that automatically detects the customer's location without needing any app installation.</p>
+                </div>
+            </div>
+
+            <div class="card">
+                <img src="https://unsplash.com" alt="Interactive Digital Menu">
+                <div class="card-content">
+                    <h3>2. Interactive Digital Menu</h3>
+                    <p>Categorized food & beverage menu with real-time item availability, pricing, and instant cart customization.</p>
+                </div>
+            </div>
+
+            <div class="card">
+                <img src="https://unsplash.com" alt="Live Kitchen Dashboard">
+                <div class="card-content">
+                    <h3>3. Live Kitchen Dashboard</h3>
+                    <p>Orders appear instantly on the kitchen screen with table numbers, preparation status updates, and automated billing.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Quick QR Order Simulation -->
+    <section class="container" id="demo">
+        <h2 class="section-title">Quick QR Order Simulation</h2>
+        <div class="demo-box">
+            <form id="orderForm">
+                <div class="form-group">
+                    <label for="tableNo">Table / Room Number</label>
+                    <input type="text" id="tableNo" placeholder="e.g., Table 05 or Room 204">
+                </div>
+                <div class="form-group">
+                    <label for="menuItem">Select Menu Item</label>
+                    <select id="menuItem">
+                        <option>Alfredo White Sauce Pasta – ₹320</option>
+                        <option>Margherita Farmhouse Pizza – ₹450</option>
+                        <option>Paneer Tikka Platter – ₹380</option>
+                        <option>Cold Brew Coffee – ₹180</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="instructions">Special Cooking Instructions</label>
+                    <textarea id="instructions" rows="3" placeholder="Less spicy, extra cheese, etc."></textarea>
+                </div>
+                <button type="submit" class="btn">Place Order to Kitchen</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Feature 2: Contact Form with JavaScript Email Validation -->
+    <section class="container" id="contact">
+        <h2 class="section-title">Hotel Support & Inquiries</h2>
+        <div class="demo-box">
+            <form id="contactForm" novalidate>
+                <div class="form-group">
+                    <label for="guestName">Guest / Manager Name</label>
+                    <input type="text" id="guestName" placeholder="Enter your full name">
+                </div>
+                <div class="form-group">
+                    <label for="guestEmail">Email Address</label>
+                    <input type="email" id="guestEmail" placeholder="e.g., priyesh@example.com">
+                    <small id="emailError" class="error-msg" role="alert"></small>
+                </div>
+                <div class="form-group">
+                    <label for="guestQuery">Message</label>
+                    <textarea id="guestQuery" rows="3" placeholder="Ask about hotel integration or room service..."></textarea>
+                </div>
+                <button type="submit" class="btn">Send Inquiry</button>
+                <p id="formSuccess" class="success-msg"></p>
+            </form>
+        </div>
+    </section>
+
+    <!-- Feature 3: Back to Top Button -->
+    <button id="backToTopBtn" class="back-to-top" aria-label="Scroll back to top" title="Back to Top">↑ Top</button>
+
+    <!-- Footer -->
+    <footer>
+        <p>© 2026 SmartHotel QR Ordering System | Developed by Priyesh Namdev</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

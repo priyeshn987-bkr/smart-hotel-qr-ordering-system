@@ -1,4 +1,4 @@
-/* Color Scheme & Typography Variables */
+/* Color Scheme & Accessibility-Compliant Variables */
 :root {
     --primary-color: #0f172a;
     --accent-color: #f59e0b;
@@ -7,6 +7,16 @@
     --card-bg: #ffffff;
     --text-dark: #1e293b;
     --text-muted: #475569;
+    --border-color: #cbd5e1;
+}
+
+/* Dark Mode Theme Variables */
+body.dark-mode {
+    --bg-light: #0b1120;
+    --card-bg: #1e293b;
+    --text-dark: #f1f5f9;
+    --text-muted: #cbd5e1;
+    --border-color: #334155;
 }
 
 * {
@@ -16,10 +26,15 @@
     font-family: 'Poppins', sans-serif;
 }
 
+html {
+    scroll-behavior: smooth;
+}
+
 body {
     background-color: var(--bg-light);
     color: var(--text-dark);
     line-height: 1.6;
+    transition: background-color 0.3s ease, color 0.3s ease;
 }
 
 .container {
@@ -28,21 +43,23 @@ body {
     margin: auto;
 }
 
-/* Header & Navigation with Flexbox */
+/* Header & Navigation */
 header {
     background-color: var(--primary-color);
     color: #ffffff;
-    padding: 18px 0;
+    padding: 16px 0;
     position: sticky;
     top: 0;
     z-index: 100;
-    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.15);
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
 }
 
 .nav-flex {
     display: flex;
     justify-content: space-between;
     align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
 }
 
 .logo {
@@ -58,7 +75,7 @@ header {
 nav ul {
     list-style: none;
     display: flex;
-    gap: 24px;
+    gap: 20px;
 }
 
 nav a {
@@ -70,12 +87,32 @@ nav a {
     transition: color 0.3s ease, background-color 0.3s ease;
 }
 
-nav a:hover {
+nav a:hover, nav a:focus {
     color: var(--accent-color);
-    background-color: rgba(255, 255, 255, 0.08);
+    background-color: rgba(255, 255, 255, 0.1);
+    outline: none;
 }
 
-/* Hero Banner */
+/* Theme Toggle Button */
+.theme-btn {
+    background-color: transparent;
+    color: #ffffff;
+    border: 1.5px solid var(--accent-color);
+    padding: 8px 16px;
+    border-radius: 20px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.3s ease, color 0.3s ease, transform 0.2s ease;
+}
+
+.theme-btn:hover {
+    background-color: var(--accent-color);
+    color: var(--primary-color);
+    transform: translateY(-1px);
+}
+
+/* Hero Section */
 .hero {
     background: linear-gradient(135deg, #0f172a, #1e293b);
     color: #ffffff;
@@ -96,7 +133,7 @@ nav a:hover {
     font-size: 1.05rem;
 }
 
-/* Button & Hover Effects */
+/* Action Buttons */
 .btn {
     display: inline-block;
     background-color: var(--accent-color);
@@ -116,17 +153,17 @@ nav a:hover {
     box-shadow: 0 6px 15px rgba(245, 158, 11, 0.35);
 }
 
-/* Sections & CSS Grid Layout */
+/* Sections & Grid */
 section {
-    padding: 60px 0;
+    padding: 55px 0;
 }
 
 .section-title {
     text-align: center;
     font-size: 1.9rem;
     font-weight: 700;
-    margin-bottom: 40px;
-    color: var(--primary-color);
+    margin-bottom: 36px;
+    color: var(--text-dark);
 }
 
 .project-grid {
@@ -139,13 +176,13 @@ section {
     background: var(--card-bg);
     border-radius: 12px;
     overflow: hidden;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.07);
-    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    transition: transform 0.3s ease, box-shadow 0.3s ease, background-color 0.3s ease;
 }
 
 .card:hover {
     transform: translateY(-6px);
-    box-shadow: 0 12px 24px rgba(0, 0, 0, 0.12);
+    box-shadow: 0 12px 24px rgba(0, 0, 0, 0.15);
 }
 
 .card img {
@@ -160,7 +197,7 @@ section {
 
 .card-content h3 {
     margin-bottom: 10px;
-    color: var(--primary-color);
+    color: var(--text-dark);
     font-size: 1.2rem;
 }
 
@@ -169,7 +206,7 @@ section {
     font-size: 0.95rem;
 }
 
-/* Demo Order Form */
+/* Forms & Validation Styling */
 .demo-box {
     background: var(--card-bg);
     padding: 35px;
@@ -177,6 +214,7 @@ section {
     max-width: 600px;
     margin: auto;
     box-shadow: 0 4px 14px rgba(0, 0, 0, 0.08);
+    transition: background-color 0.3s ease;
 }
 
 .form-group {
@@ -187,21 +225,67 @@ label {
     display: block;
     font-weight: 600;
     margin-bottom: 6px;
-    color: var(--primary-color);
+    color: var(--text-dark);
 }
 
 input, select, textarea {
     width: 100%;
     padding: 11px 14px;
-    border: 1px solid #cbd5e1;
+    border: 1.5px solid var(--border-color);
     border-radius: 6px;
     font-size: 1rem;
-    transition: border-color 0.3s ease;
+    background-color: var(--bg-light);
+    color: var(--text-dark);
+    transition: border-color 0.3s ease, background-color 0.3s ease;
 }
 
 input:focus, select:focus, textarea:focus {
     outline: none;
     border-color: var(--accent-color);
+}
+
+input.input-error {
+    border-color: #ef4444;
+}
+
+.error-msg {
+    display: block;
+    color: #ef4444;
+    font-size: 0.88rem;
+    font-weight: 500;
+    margin-top: 6px;
+    min-height: 20px;
+}
+
+.success-msg {
+    color: #10b981;
+    font-weight: 600;
+    margin-top: 12px;
+    font-size: 0.95rem;
+}
+
+/* Back to Top Button */
+.back-to-top {
+    position: fixed;
+    bottom: 28px;
+    right: 28px;
+    background-color: var(--accent-color);
+    color: var(--primary-color);
+    border: none;
+    padding: 12px 18px;
+    border-radius: 30px;
+    font-size: 0.95rem;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25);
+    display: none;
+    z-index: 999;
+    transition: background-color 0.3s ease, transform 0.2s ease;
+}
+
+.back-to-top:hover {
+    background-color: var(--accent-hover);
+    transform: translateY(-3px);
 }
 
 /* Footer */
@@ -214,42 +298,15 @@ footer {
     font-size: 0.95rem;
 }
 
-/* =========================================
-   Responsive Media Queries for Mobile Views
-   ========================================= */
-
-/* Tablet & Large Phone View (768px and below) */
+/* Responsive Media Queries */
 @media (max-width: 768px) {
     .nav-flex {
         flex-direction: column;
-        gap: 12px;
     }
-
     .project-grid {
         grid-template-columns: 1fr;
     }
-
     .hero h1 {
         font-size: 1.95rem;
-    }
-}
-
-/* Small Phone View (375px - iPhone SE / Small Android) */
-@media (max-width: 400px) {
-    nav ul {
-        gap: 12px;
-        font-size: 0.9rem;
-    }
-
-    .hero {
-        padding: 50px 15px;
-    }
-
-    .hero h1 {
-        font-size: 1.65rem;
-    }
-
-    .demo-box {
-        padding: 22px 16px;
     }
 }
